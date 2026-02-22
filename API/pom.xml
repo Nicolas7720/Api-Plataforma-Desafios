@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.plataforma.desafios</groupId>
-	<artifactId>demo</artifactId>
+	<artifactId>plataforma-de-desafios</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>API Plataforma de Desafios</name>
 	<description>Um projeto de estudos que será como uma plataforma de desafios</description>
