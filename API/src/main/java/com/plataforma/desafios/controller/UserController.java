@@ -36,4 +36,14 @@ public class UserController {
         return ResponseEntity.ok(service.findById(id));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> update (@PathVariable UUID id, @RequestBody @Valid UserRequestDTO dto){
+        return ResponseEntity.ok(service.update(dto, id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete (@PathVariable UUID id){
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }

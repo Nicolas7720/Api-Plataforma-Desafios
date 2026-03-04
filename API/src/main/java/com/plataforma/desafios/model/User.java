@@ -7,6 +7,7 @@ import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -16,10 +17,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Table(name = "user")
 @Builder
-public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+public class User extends PadraoEntity{
 
     @Column(nullable = false, name = "name")
     private String nome;
@@ -38,8 +36,6 @@ public class User {
     @Column(name = "role", nullable = false)
     private Role cargo;
 
-    @CreatedDate
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
-
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "user")
+    private List<Challenge> challenges;
 }
